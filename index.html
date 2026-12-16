@@ -85,6 +85,8 @@ body[data-s=gear] #body{gap:var(--space-5)}body[data-s=gear] #body>*{flex:none}b
 .scroll{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-mask:linear-gradient(#0000,#000 24px,#000 calc(100% - 40px),#0000);mask:linear-gradient(#0000,#000 24px,#000 calc(100% - 40px),#0000);padding:8px 0 40px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll h2:first-child{margin-top:var(--space-2)}body[data-s=all] .scroll{margin:calc(0px - var(--space-5)) 0 0;padding-top:var(--space-5)}
 body[data-s=home]:not([data-gear=bandpro]) #mid{padding:12px 0;place-content:stretch;grid-template:minmax(0,1fr)/minmax(0,1fr)}.prod{height:100%;max-height:320px;min-height:0;max-width:100%;object-fit:contain;align-self:center;mix-blend-mode:multiply;animation:up .5s both cubic-bezier(.2,.8,.2,1)}
 .turnrow{position:relative;height:0}body:not([data-s=home][data-gear=bandpro]) .turnrow{display:none}#turn{pointer-events:auto;position:absolute;right:var(--side);bottom:16px;display:grid;place-items:center;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface)}#turn:active{transform:scale(.96)}body[data-s=home] #gl{cursor:grab}body[data-s=home] #gl:active{cursor:grabbing}
+/* 당겨서 새로고침 표시 */
+#ptr{position:fixed;z-index:30;left:50%;top:-52px;display:grid;place-items:center;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-float);transform:translate(-50%,0);transition:transform .3s cubic-bezier(.3,.8,.2,1),background .2s,color .2s;pointer-events:none}#ptr.on{transition:background .2s,color .2s}#ptr svg{width:var(--icon);height:var(--icon);transform:rotate(var(--r,0deg))}#ptr.ready,#ptr.go{background:var(--button);color:var(--on-button)}#ptr.go svg{animation:r .8s linear infinite}
 /* 전화 화면 */
 .telc{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;box-shadow:0 0 0 10px #f2493d1f}.telc svg{width:30px;height:30px;animation:ring 2.4s infinite}.telc i{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px var(--accent);animation:wave 2.4s infinite}
 @keyframes ring{0%,40%,to{transform:none}6%,18%,30%{transform:rotate(-12deg)}12%,24%{transform:rotate(12deg)}}@keyframes wave{from{transform:scale(1);opacity:.7}70%,to{transform:scale(1.9);opacity:0}}
@@ -5210,6 +5212,56 @@ var SHELF = [
   const go0 = goTo;
   goTo = (D) => D === "later" ? toast("이 장비 안내는<br>준비하고 있습니다") : go0(D);
   apply();
+}
+
+/* 당겨서 새로고침: 휴대폰에서 화면 위쪽(로고 · 제목까지)을 손가락으로 아래로 당겼다 놓으면 새로 불러온다.
+   제목 아래(밴드 3D · 판)는 돌리기 · 끌기에 쓰므로 반응하지 않는다. 문자 화면은 맨 위에서 당기면 어디서든. */
+{
+  const el = document.createElement("div");
+  el.id = "ptr"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg>';
+  document.body.append(el);
+  const MAX = 112, GO = 80;
+  let p = null;
+  const inZone = (t, y) => {
+    if (innerWidth >= 900 || !(t instanceof Element) || t.closest("button,a,input,.hit")) return false;
+    const sms = t.closest("#sms");
+    if (sms) return !sms.classList.contains("off") && sms.scrollTop <= 0;
+    if (t.closest("#sheet")) return false;
+    const h = find1("#head").getBoundingClientRect();
+    return y <= (bodyEl.dataset.sheet === "max" ? 72 : Math.max(72, h.bottom));
+  };
+  const show = (d) => {
+    el.style.transform = `translate(-50%,${d}px)`;
+    el.style.setProperty("--r", `${(d / GO) * 300}deg`);
+    el.classList.toggle("ready", d >= GO);
+  };
+  /* 위쪽에서 시작한 손가락은 3D 돌리기로 넘기지 않음 */
+  addEventListener("pointerdown", (e) => { e.pointerType === "touch" && inZone(e.target, e.clientY) && e.stopPropagation(); }, true);
+  addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1 || el.classList.contains("go")) return;
+    const t = e.touches[0];
+    p = inZone(e.target, t.clientY) ? { x: t.clientX, y: t.clientY, on: 0, d: 0 } : null;
+  }, { passive: true });
+  addEventListener("touchmove", (e) => {
+    if (!p) return;
+    const t = e.touches[0], dy = t.clientY - p.y, dx = t.clientX - p.x;
+    if (!p.on) {
+      if (dy > 8 && dy > Math.abs(dx) * 1.5) { p.on = 1; el.classList.add("on"); }
+      else { if (Math.abs(dx) > 8 || dy < -8) p = null; return; }
+    }
+    e.cancelable && e.preventDefault();
+    p.d = Math.min(MAX, Math.max(0, dy) * 0.55);
+    show(p.d);
+  }, { passive: false });
+  const end = () => {
+    if (!p) return;
+    const ok = p.on && p.d >= GO; p = null;
+    el.classList.remove("on");
+    if (ok) { el.classList.add("go"); show(GO); buzz?.(15); setTimeout(() => location.reload(), 450); }
+    else show(0);
+  };
+  addEventListener("touchend", end); addEventListener("touchcancel", end);
 }
 
 window.HERO = new URLSearchParams(location.search).get("hero") || void 0;
