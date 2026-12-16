@@ -5083,19 +5083,19 @@ var picOf = (k) => (PATHS[k] ? `<span class="pic ic">${ico(k)}</span>` : `<span 
 /* [이름, 선 아이콘 이름, 갈 화면]  안내 메뉴는 모두 선 아이콘(사진은 장비 고르기에만) */
 var GEAR = {
   bandpro: { name: "밴드 프로", tabs: [
-    ["처음 쓸 때", [["충전하기", "charge"], ["전원 켜기", "power"], ["손목에 차기", "watch"], ["앱 설치하기", "down"], ["앱 로그인하기", "phone"], ["앱에 연결하기", "link", "press"]], [["제품 구성", "box"], ["부분 이름", "tag"], ["주의사항", "alert"]]],
-    ["매일 쓸 때", [["근무 시작하기", "check"], ["심전도 재기", "heart"], ["건강 정보 보기", "chart"], ["건강 측정하기", "pulse"], ["업무지시 보기", "clip"], ["알림 보기", "bell"]], [["업무 완료 보고하기", "check"], ["비상 연락처 등록하기", "users"]]],
+    ["처음", [["충전하기", "charge"], ["전원 켜기", "power"], ["손목에 차기", "watch"], ["앱 설치하기", "down"], ["앱 로그인하기", "phone"], ["앱에 연결하기", "link", "press"]], [["제품 구성", "box"], ["부분 이름", "tag"], ["주의사항", "alert"]]],
+    ["매일", [["근무 시작하기", "check"], ["심전도 재기", "heart"], ["건강 정보 보기", "chart"], ["건강 측정하기", "pulse"], ["업무지시 보기", "clip"], ["알림 보기", "bell"]], [["업무 완료 보고하기", "check"], ["비상 연락처 등록하기", "users"]]],
     ["문제 해결", [["구조 요청하기", "buoy"], ["불빛 뜻 알기", "bulb"], ["연결이 안 돼요", "link"], ["기기 관리하기", "gear"], ["자주 묻는 질문", "alert"], ["보증 · A/S", "box"]], [["앱으로 구조 요청하기", "siren"], ["제품 사양", "list"]]],
-    ["관리자용", [["경보 확인하기", "siren"], ["알림 보내기", "bell"], ["근로자 보기", "users"], ["기기 옮기기", "swap"], ["업무지시 보내기", "clip"], ["PC로 보기", "pc"]], [["관리자 앱 로그인하기", "phone"], ["근로자 상세 보기", "user"], ["알림 기준 정하기", "gear"], ["완료 보고 확인하기", "check"], ["기기 교환하기", "swap"], ["PC 웹 로그인하기", "pc"], ["관리자 추가하기", "users"], ["건강 현황 비교하기", "chart"], ["측정 결과 보기", "pulse"], ["바이탈 기록지 받기", "down"], ["엑셀로 내려받기", "down"]]]],
+    ["관리자", [["경보 확인하기", "siren"], ["알림 보내기", "bell"], ["근로자 보기", "users"], ["기기 옮기기", "swap"], ["업무지시 보내기", "clip"], ["PC로 보기", "pc"]], [["관리자 앱 로그인하기", "phone"], ["근로자 상세 보기", "user"], ["알림 기준 정하기", "gear"], ["완료 보고 확인하기", "check"], ["기기 교환하기", "swap"], ["PC 웹 로그인하기", "pc"], ["관리자 추가하기", "users"], ["건강 현황 비교하기", "chart"], ["측정 결과 보기", "pulse"], ["바이탈 기록지 받기", "down"], ["엑셀로 내려받기", "down"]]]],
     turn: [-46, -14, 56, -74] },
   air5: { name: "가스 에어 5종", photo: "big_air5", tabs: [
-    ["처음 쓸 때", [["전원 켜기", "power"], ["부분 이름 보기", "tag"], ["제품 구성 보기", "box"], ["블루투스 켜기", "link"], ["기기 번호 찾기", "search"], ["주의사항 보기", "alert"]], [["제품 기능", "list"]]],
-    ["앱에서 보기", [["앱 로그인하기", "phone"], ["가스센서 찾기", "search"], ["가스 수치 보기", "chart"], ["가스 알림 보기", "siren"], ["알림 보내기", "bell"], ["기기 정보 고치기", "gear"]], [["가스 데이터 · 이벤트 보기", "list"], ["디스플레이 앱 연결하기", "link"]]],
-    ["PC에서 보기", [["웹 로그인하기", "pc"], ["관리자 추가하기", "users"], ["대시보드 보기", "chart"], ["시설물 보기", "box"], ["기록 내보내기", "down"], ["엑셀로 받기", "down"]], [["보건 솔루션 가스 수치 보기", "chart"], ["제품 사양", "list"], ["보증 · A/S", "box"]]]] },
+    ["처음", [["전원 켜기", "power"], ["부분 이름 보기", "tag"], ["제품 구성 보기", "box"], ["블루투스 켜기", "link"], ["기기 번호 찾기", "search"], ["주의사항 보기", "alert"]], [["제품 기능", "list"]]],
+    ["앱", [["앱 로그인하기", "phone"], ["가스센서 찾기", "search"], ["가스 수치 보기", "chart"], ["가스 알림 보기", "siren"], ["알림 보내기", "bell"], ["기기 정보 고치기", "gear"]], [["가스 데이터 · 이벤트 보기", "list"], ["디스플레이 앱 연결하기", "link"]]],
+    ["PC", [["웹 로그인하기", "pc"], ["관리자 추가하기", "users"], ["대시보드 보기", "chart"], ["시설물 보기", "box"], ["기록 내보내기", "down"], ["엑셀로 받기", "down"]], [["보건 솔루션 가스 수치 보기", "chart"], ["제품 사양", "list"], ["보증 · A/S", "box"]]]] },
   guard: { name: "가드", photo: "big_guard", tabs: [
-    ["처음 쓸 때", [["전원 켜기", "power"], ["설치하기", "tool"], ["기준각 맞추기", "angle"], ["기기 상태 보기", "search"], ["배터리 바꾸기", "bat"], ["주의사항 보기", "alert"]], [["제품 구성", "box"], ["제품 명칭", "list"], ["기울기 감지 · 세로 설치", "swap"], ["기울기 감지 · 가로 설치", "swap"]]],
-    ["앱에서 보기", [["앱 로그인하기", "phone"], ["가드 찾기", "search"], ["기울기 보기", "chart"], ["영점 조정하기", "gear"], ["허용 각도 정하기", "alert"], ["알림 켜기", "bell"]], [["이벤트 확인하고 조치하기", "siren"], ["기기 정보 고치기", "gear"], ["알림 보내기", "bell"]]],
-    ["PC에서 보기", [["웹 로그인하기", "pc"], ["관리자 추가하기", "users"], ["대시보드 보기", "chart"], ["시설물 보기", "box"], ["기록 내보내기", "down"], ["엑셀로 받기", "down"]], [["문제 해결", "alert"], ["제품 사양", "list"], ["보증 · A/S", "box"]]]] } };
+    ["처음", [["전원 켜기", "power"], ["설치하기", "tool"], ["기준각 맞추기", "angle"], ["기기 상태 보기", "search"], ["배터리 바꾸기", "bat"], ["주의사항 보기", "alert"]], [["제품 구성", "box"], ["제품 명칭", "list"], ["기울기 감지 · 세로 설치", "swap"], ["기울기 감지 · 가로 설치", "swap"]]],
+    ["앱", [["앱 로그인하기", "phone"], ["가드 찾기", "search"], ["기울기 보기", "chart"], ["영점 조정하기", "gear"], ["허용 각도 정하기", "alert"], ["알림 켜기", "bell"]], [["이벤트 확인하고 조치하기", "siren"], ["기기 정보 고치기", "gear"], ["알림 보내기", "bell"]]],
+    ["PC", [["웹 로그인하기", "pc"], ["관리자 추가하기", "users"], ["대시보드 보기", "chart"], ["시설물 보기", "box"], ["기록 내보내기", "down"], ["엑셀로 받기", "down"]], [["문제 해결", "alert"], ["제품 사양", "list"], ["보증 · A/S", "box"]]]] } };
 /* 장비 고르기: [이름, 그림, GEAR 이름] */
 var SHELF = [
   ["몸에 착용", [["밴드 프로", "x_bandpro", "bandpro"], ["안전모", "x_helmet"], ["밴드", "x_band"], ["워치", "x_watch"], ["태그", "x_tag"], ["안전고리", "x_hook"]]],
@@ -5108,11 +5108,13 @@ var SHELF = [
   const shelfCell = ([n, k, id]) => `<button ${id ? `data-gear="${id}"` : 'data-go="later"'}>${picOf(k)}<span class=nm>${n}</span></button>`;
   const tabsOf = (list, now, key) => `<div class=tabs role=tablist style="--n:${list.length}">${list.map((t, i) => `<button role=tab data-${key}="${i}" data-t="${t[0]}" class="${i === now ? "on" : ""}" aria-selected=${i === now}>${t[0]}</button>`).join("")}</div>`;
   const foot = (a) => `<div class=foot>${a}${CALL_BTN}</div>`;
+  /* 탭은 짧은 이름, 목록의 묶음 제목은 풀어 쓴 이름 */
+  const LONG = { 처음: "처음 쓸 때", 매일: "매일 쓸 때", 관리자: "관리자용", 앱: "앱에서 보기", PC: "PC에서 보기" }, long = (t) => LONG[t] || t;
   const row = ([n, k, go]) => `<button data-go="${go || "soon"}">${picOf(k)}<span>${n}</span>${ico("chev")}</button>`;
-  const list = () => `<div class="scroll rows list">${G().tabs.map((t, i) => `<h2 data-sec="${i}">${t[0]}</h2>${t[1].concat(t[2]).map(row).join("")}`).join("")}</div>`;
+  const list = () => `<div class="scroll rows list">${G().tabs.map((t, i) => `<h2 data-sec="${i}">${long(t[0])}</h2>${t[1].concat(t[2]).map(row).join("")}`).join("")}</div>`;
   H.body = () => `${tabsOf(G().tabs, tab, "tab")}<div class=grid>${G().tabs[tab][1].map(cell).join("")}</div>${list()}${foot(`<button class=txt data-sheet><span class=s-open>${ico("list")}전체 ${all()}개 보기</span><span class=s-close><svg viewBox="0 0 24 24" style="transform:rotate(90deg)">${PATHS.chev}</svg>접기</span></button>`)}`;
   SCREENS.gear = { title: "어떤 장비를<br>쓰고 계세요?", say: "어떤 장비를 쓰고 계세요? 쓰시는 장비를 눌러 주세요.", body: () => `${tabsOf(SHELF, shelf, "shelf")}<div class="grid big">${SHELF[shelf][1].map(shelfCell).join("")}</div>${foot("")}`, ref: H.ref, cam: CAM_FRONT, band: BAND_OFF, phone: PHONE_OFF };
-  SCREENS.all = { title: "", say: "필요한 안내를 눌러 주세요.", body: () => `<div class="scroll rows">${G().tabs.map((t) => `<h2>${t[0]}</h2>${t[1].concat(t[2]).map(row).join("")}`).join("")}</div>${foot("")}`, ref: H.ref, cam: CAM_FRONT, band: BAND_OFF, phone: PHONE_OFF };
+  SCREENS.all = { title: "", say: "필요한 안내를 눌러 주세요.", body: () => `<div class="scroll rows">${G().tabs.map((t) => `<h2>${long(t[0])}</h2>${t[1].concat(t[2]).map(row).join("")}`).join("")}</div>${foot("")}`, ref: H.ref, cam: CAM_FRONT, band: BAND_OFF, phone: PHONE_OFF };
   /* 찾기: 안내가 있는 장비 전부에서 이름과 비슷한 말로 찾는다 */
   const WORDS = [["연결", "블루투스", "페어링", "연동", "등록", "인증번호"], ["충전", "배터리", "충전기"], ["구조", "sos", "긴급", "위험", "신고"], ["불빛", "led", "불", "색", "램프", "깜빡"],
     ["전원", "켜기", "끄기", "켜", "꺼"], ["로그인", "가입", "아이디", "비밀번호", "계정"], ["알림", "푸시", "진동"], ["설치", "다운로드", "깔기"], ["건강", "심박", "심전도", "측정"],
